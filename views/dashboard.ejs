@@ -1,0 +1,110 @@
+<%- include("partials/header") %>
+
+<section class="stats-bar">
+  <div class="stat-box">
+    <span class="stat-label">Total Links</span>
+    <span class="stat-value"><%= urls.length %></span>
+  </div>
+  <div class="stat-box">
+    <span class="stat-label">Total Redirects</span>
+    <span class="stat-value"><%= totalClicks %></span>
+  </div>
+  <div class="stat-box">
+    <span class="stat-label">Account</span>
+    <span class="stat-value stat-small"><%= currentUser.email %></span>
+  </div>
+</section>
+
+<section class="panel-card">
+  <h2>Create Short Link</h2>
+
+  <% if (error) { %>
+    <div class="alert-error"><%= error %></div>
+  <% } %>
+
+  <form action="/urls" method="POST" class="shorten-form">
+    <div class="field-url">
+      <label for="originalUrl">Destination URL</label>
+      <input
+        id="originalUrl"
+        type="url"
+        name="originalUrl"
+        value="<%= formValues.originalUrl %>"
+        required
+        placeholder="https://example.com/very/long/article-path"
+      />
+    </div>
+    <div class="field-alias">
+      <label for="customAlias">Custom Alias (optional)</label>
+      <input
+        id="customAlias"
+        type="text"
+        name="customAlias"
+        value="<%= formValues.customAlias %>"
+        pattern="[A-Za-z0-9_-]{3,24}"
+        placeholder="my-link"
+      />
+    </div>
+    <div class="field-submit">
+      <button type="submit" class="btn btn-primary">Shorten URL</button>
+    </div>
+  </form>
+</section>
+
+<section class="panel-card">
+  <div class="panel-head">
+    <h2>My Shortened Links</h2>
+    <span class="muted"><%= urls.length %> saved</span>
+  </div>
+
+  <% if (!urls.length) { %>
+    <p class="empty-note">No links created yet. Paste a URL above to generate your first short link.</p>
+  <% } else { %>
+    <div class="table-wrap">
+      <table class="links-table">
+        <thead>
+          <tr>
+            <th>Short Link</th>
+            <th>Original Destination</th>
+            <th>Clicks</th>
+            <th>Created</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% urls.forEach((item) => { const shortHref = baseUrl + '/' + item.shortCode; %>
+            <tr>
+              <td>
+                <div class="short-cell">
+                  <a class="short-code" href="/<%= item.shortCode %>" target="_blank" rel="noopener noreferrer">
+                    /<%= item.shortCode %>
+                  </a>
+                  <button
+                    type="button"
+                    class="btn btn-outline btn-xs copy-btn"
+                    data-copy="<%= shortHref %>"
+                  >Copy</button>
+                </div>
+              </td>
+              <td class="dest-cell" title="<%= item.originalUrl %>">
+                <a href="<%= item.originalUrl %>" target="_blank" rel="noopener noreferrer"><%= item.originalUrl %></a>
+              </td>
+              <td class="mono"><%= item.totalClicks %></td>
+              <td class="muted"><%= new Date(item.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></td>
+              <td>
+                <div class="row-actions">
+                  <a class="btn btn-outline btn-xs" href="/links/<%= item._id %>">Analytics</a>
+                  <form action="/urls/<%= item._id %>/delete" method="POST" class="inline-form">
+                    <button type="submit" class="btn btn-danger btn-xs">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+
+<%- include("partials/footer") %>

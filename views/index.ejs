@@ -1,0 +1,30 @@
+<%- include("partials/header") %>
+
+<section class="hero-card">
+  <span class="eyebrow">Node.js · Express · MongoDB · JWT · EJS</span>
+  <h1>Shorten, manage, and track every link in one clean workspace.</h1>
+  <p class="hero-sub">
+    Create custom or Base62 short links backed by Mongoose persistence, JWT-secured ownership controls, and real-time per-link click analytics.
+  </p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="/register">Create free account</a>
+    <a class="btn btn-outline" href="/login">Sign in</a>
+  </div>
+
+  <div class="feature-row">
+    <div class="feature-item">
+      <h3>JWT Protected</h3>
+      <p>Every link and analytics view is restricted to its owning account.</p>
+    </div>
+    <div class="feature-item">
+      <h3>Instant Redirects</h3>
+      <p>Sub-millisecond short code lookup with atomic MongoDB click tracking.</p>
+    </div>
+    <div class="feature-item">
+      <h3>Visit Logs</h3>
+      <p>Inspect click totals, referrers, user-agent summaries, and timestamps.</p>
+    </div>
+  </div>
+</section>
+
+<%- include("partials/footer") %>

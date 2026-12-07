@@ -1,0 +1,68 @@
+<%- include("partials/header") %>
+
+<div class="breadcrumb">
+  <a href="/dashboard">← Back to Dashboard</a>
+</div>
+
+<section class="panel-card">
+  <div class="panel-head">
+    <div>
+      <h1>Link Analytics: <span class="mono">/<%= link.shortCode %></span></h1>
+      <p class="dest-preview"><%= link.originalUrl %></p>
+    </div>
+    <button type="button" class="btn btn-outline btn-sm copy-btn" data-copy="<%= baseUrl + '/' + link.shortCode %>">
+      Copy Short URL
+    </button>
+  </div>
+
+  <div class="stats-bar inner-stats">
+    <div class="stat-box">
+      <span class="stat-label">Total Clicks</span>
+      <span class="stat-value"><%= link.totalClicks %></span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-label">Short Code</span>
+      <span class="stat-value mono"><%= link.shortCode %></span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-label">Created</span>
+      <span class="stat-value stat-small"><%= new Date(link.createdAt).toUTCString() %></span>
+    </div>
+  </div>
+</section>
+
+<section class="panel-card">
+  <div class="panel-head">
+    <h2>Recent Visits</h2>
+    <span class="muted">Showing latest <%= visits.length %> visit(s)</span>
+  </div>
+
+  <% if (!visits.length) { %>
+    <p class="empty-note">No clicks recorded yet. Share <code>/<%= link.shortCode %></code> to start tracking visits.</p>
+  <% } else { %>
+    <div class="table-wrap">
+      <table class="links-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Timestamp (UTC)</th>
+            <th>Referrer</th>
+            <th>User Agent</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% visits.forEach((v, idx) => { %>
+            <tr>
+              <td class="mono"><%= idx + 1 %></td>
+              <td class="mono"><%= new Date(v.timestamp).toISOString().replace('T', ' ').slice(0, 19) %></td>
+              <td><%= v.referrer %></td>
+              <td class="ua-cell"><%= v.userAgent %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+
+<%- include("partials/footer") %>
