@@ -4,7 +4,7 @@ A full-stack URL shortener built with **Node.js**, **Express.js**, **MongoDB (Mo
 
 ## Live Demo
 
-- **Live App:** *(Pending Render + MongoDB Atlas deployment — setup instructions below)*
+- **Live App:** [https://url-shortener-tmzs.onrender.com/](https://url-shortener-tmzs.onrender.com/) *(Free Render instance may take ~30s to wake after inactivity)*
 
 ## Application Preview
 
